@@ -258,13 +258,6 @@ html.deckmode{scroll-snap-type:y mandatory}
 [data-grid="1"] #items .imeta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;margin-top:3px}
 [data-grid="1"] #items .ipr{padding:0;font-size:13.5px}
 [data-d=m][data-grid="1"] #items .item{min-height:92px}
-/* cards menores: os itens também viram mini cards, 3 por linha */
-[data-grid="1"] .cpeek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-top:0;padding-top:4px}
-[data-grid="1"] .cpeek li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;gap:2px;min-height:58px;padding:6px 5px 5px 7px;border-radius:10px;background:var(--cw2)}
-[data-grid="1"] .cpeek li span{grid-column:1/-1;grid-row:1;align-self:start;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12px;line-height:1.2;overflow-wrap:anywhere}
-[data-grid="1"] .cpeek li em{grid-column:1;grid-row:2;font-size:11px}
-[data-grid="1"] .cpeek li i{grid-column:2;grid-row:2;width:15px;height:15px}
-[data-grid="1"] .cpeek li.pmore{grid-column:1/-1;min-height:0;background:none;padding:2px 4px;display:block}
 /* cards também na tela inicial (lista fixada e baralho) */
 [data-grid="1"] .pin .pitems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:start}
 [data-grid="1"] .pin .pitems .psec,[data-grid="1"] .pin .pitems .pempty{grid-column:1/-1}
@@ -561,7 +554,7 @@ function card(l){
   <div class="ctop"><span class="tag">${s.n} ${s.n===1?'item':'itens'}</span><span class="ago">${ago(l.updated)}</span></div>
   <div class="cttl"><span class="mono">${esc((l.name||'?').trim().charAt(0).toUpperCase())}</span><div><h2>${esc(l.name)}</h2><small>${s.n?`${s.done} de ${s.n} marcados`:'Lista vazia'}</small></div>${s.n?ring(s.done,s.n):''}</div>
   <div class="cmid"><p>${prev?esc(prev):'Toque para adicionar o primeiro item'}</p>${it.length?`<div class="bub">${more}${b}</div>`:''}</div>
-  ${(view.p||view.g)&&it.length?peek(it):''}${s.priced?`<div class="cmeta"><span>Total</span><b>${brl.format(s.total)}</b></div>`:''}</article>`;
+  ${view.p&&it.length?peek(it):''}${s.priced?`<div class="cmeta"><span>Total</span><b>${brl.format(s.total)}</b></div>`:''}</article>`;
 }
 /* itens resumidos dentro do card: linhas simples, sem pílula; quantos aparecem varia com a compactação */
 function peek(it){
