@@ -254,16 +254,17 @@ html.deckmode{scroll-snap-type:y mandatory}
 [data-grid="1"] #items .ib{flex:1;padding:2px 0;min-width:0}
 [data-grid="1"] #items .iname{display:block}
 [data-grid="1"] #items .iname b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:14.5px;line-height:1.2;overflow-wrap:anywhere}
-[data-grid="1"] #items .iname .qty{display:inline-block;margin-top:4px;font-size:12px}[data-grid="1"] #items .iname .qty.q1{display:none}
+[data-grid="1"] #items .iname .qty{display:inline-block;margin-top:4px;font-size:12px}#items .iname .qty.q1{display:none}
 [data-grid="1"] #items .imeta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;margin-top:3px}
 [data-grid="1"] #items .ipr{padding:0;font-size:13.5px}
 [data-d=m][data-grid="1"] #items .item{min-height:50px}
-/* modo cards sem check: tocar marca, segurar edita */
-[data-grid="1"] #items .chk,[data-grid="1"] .pin .pitem .chk{display:none!important}
-[data-grid="1"] #items .item,[data-grid="1"] .pin .pitem{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .18s cubic-bezier(.2,.8,.3,1),opacity .2s}
-[data-grid="1"] #items .item.lpress,[data-grid="1"] .pin .pitem.lpress{transform:scale(.95);transition:transform .48s ease-out}
-[data-grid="1"] #items .item.done,[data-grid="1"] .pin .pitem.done{opacity:.55}
-[data-grid="1"] #items .item .ib{pointer-events:none}[data-grid="1"] #items .item .ib a{pointer-events:auto}
+/* sem check (lista e cards): tocar marca, segurar edita */
+#items .chk,.pin .pitem .chk,.cpeek li i{display:none!important}
+#items .item{padding-right:14px;min-height:52px}.pin .pitem{padding-left:12px;padding-right:12px;min-height:40px}
+#items .item,.pin .pitem{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .18s cubic-bezier(.2,.8,.3,1),opacity .2s}
+#items .item.lpress,.pin .pitem.lpress{transform:scale(.96);transition:transform .48s ease-out}
+#items .item.done,.pin .pitem.done{opacity:.55}
+#items .item .ib{pointer-events:none}#items .item .ib a{pointer-events:auto}
 /* cards também na tela inicial (lista fixada e baralho) */
 [data-grid="1"] .pin .pitems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:start}
 [data-grid="1"] .pin .pitems .psec,[data-grid="1"] .pin .pitems .pempty{grid-column:1/-1}
@@ -769,7 +770,7 @@ function renderDetail(){
   $('#dRing').innerHTML=s.n?ring(s.done,s.n):'';
   const pend=it.filter(i=>!i.done),done=it.filter(i=>i.done);
   $('#items').innerHTML=!it.length?`<div class="dempty"><p>Adicione o nome do produto. Quantidade, preço, link e observação são opcionais.</p><button class="solid" style="padding:0 22px" data-first>Adicionar o primeiro item</button></div>`
-    :`<div class="items">${pend.map(row).join('')}</div>${done.length?`<div class="sec"><span>Marcados (${done.length})</span><div class="secb"><button data-reset>Desmarcar todos</button><button type="button" class="secdel" data-delmarked aria-label="Excluir itens marcados">${BIN}</button></div></div><div class="items">${done.map(row).join('')}</div>`:''}${hint&&it.length>1?'<p class="hint">Arraste pelos pontinhos para reordenar. Deslize para a esquerda para excluir.</p>':''}`;
+    :`<div class="items">${pend.map(row).join('')}</div>${done.length?`<div class="sec"><span>Marcados (${done.length})</span><div class="secb"><button data-reset>Desmarcar todos</button><button type="button" class="secdel" data-delmarked aria-label="Excluir itens marcados">${BIN}</button></div></div><div class="items">${done.map(row).join('')}</div>`:''}${hint&&it.length>1?'<p class="hint">Toque para marcar, segure para editar. Arraste pelos pontinhos para reordenar e deslize para a esquerda para excluir.</p>':''}`;
   flip(old);
 }
 $('#items').addEventListener('click',e=>{
@@ -780,7 +781,7 @@ $('#items').addEventListener('click',e=>{
   if(e.target.closest('[data-delmarked]'))return delMarked(l);
   const r=e.target.closest('.irow');if(!r)return;const it=l.items.find(i=>i.id===r.dataset.i);if(!it)return;
   /* check: toca para marcar; nos marcados, tocar em qualquer parte do item desmarca e ele volta para a lista */
-  if(e.target.closest('[data-chk]')||it.done||view.g){it.done=!it.done;persist(l);renderDetail();render();const c=document.querySelector(`.irow[data-i="${CSS.escape(it.id)}"] .chk svg`);if(c&&!RM)c.animate([{transform:'scale(.5)'},{transform:'scale(1.14)',offset:.6},{transform:'scale(1)'}],{duration:460,easing:'ease-out'})}
+  if(true){it.done=!it.done;persist(l);renderDetail();render();const c=document.querySelector(`.irow[data-i="${CSS.escape(it.id)}"] .chk svg`);if(c&&!RM)c.animate([{transform:'scale(.5)'},{transform:'scale(1.14)',offset:.6},{transform:'scale(1)'}],{duration:460,easing:'ease-out'})}
   else if(e.target.closest('[data-edit]'))itemSheet(it.id);
 });
 $('#items').addEventListener('keydown',e=>{
@@ -791,10 +792,10 @@ $('#items').addEventListener('keydown',e=>{
   const nb=document.querySelector(`.irow[data-i="${CSS.escape(r.dataset.i)}"] .grip`);if(nb)nb.focus();
 });
 $('#dBack').addEventListener('click',closeDetail);
-/* modo cards: tocar marca (o card desce); segurar abre a edição do item */
+/* itens: tocar marca (desce para Marcados); segurar abre a edição do item */
 let lpAt=0,lp=null;
 document.addEventListener('pointerdown',e=>{
-  if(!view.g||e.button>0)return;
+  if(e.button>0||e.target.closest('.grip'))return;
   const pi=e.target.closest('.pin [data-pi]'),di=e.target.closest('#items .irow');if(!pi&&!di)return;
   if(e.target.closest('a'))return;
   const el=pi||di.querySelector('.item'),x=e.clientX,y=e.clientY;
@@ -807,8 +808,10 @@ document.addEventListener('pointerdown',e=>{
 },true);
 const lpStop=()=>{if(lp){clearTimeout(lp.t);lp.el.classList.remove('lpress');lp=null}};
 document.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>9)lpStop()},true);
-document.addEventListener('pointerup',lpStop,true);document.addEventListener('pointercancel',lpStop,true);
-document.addEventListener('contextmenu',e=>{if(view.g&&e.target.closest('.pin [data-pi],#items .irow'))e.preventDefault()});$('#dBackX').addEventListener('click',closeDetail);
+document.addEventListener('pointerup',lpStop,true);
+/* o clique que vem ao soltar o dedo depois de segurar não pode fechar a edição recém-aberta */
+document.addEventListener('click',e=>{if(Date.now()-lpAt<700){e.stopPropagation();e.preventDefault()}},true);document.addEventListener('pointercancel',lpStop,true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.pin [data-pi],#items .irow'))e.preventDefault()});$('#dBackX').addEventListener('click',closeDetail);
 $('#dPin').addEventListener('click',()=>{const l=byId(openId);if(l)setPin(l.id,pinnedList()!==l)});
 $('#bd').addEventListener('click',closeDetail);
 $('#dMore').addEventListener('click',()=>listSheet(openId));
