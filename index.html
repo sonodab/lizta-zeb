@@ -391,6 +391,18 @@ html.deckmode .wrap>.search{position:relative;z-index:9}
 @media(max-width:959px){.wrap{position:relative;padding-bottom:calc(40px + var(--sb))}.wrap>.hello,.wrap>.who{display:none}.tabs{position:absolute;right:18px;top:calc(21px + var(--st));margin:0;gap:8px}.tabs .vb{margin:0}.nav{display:none}.search.on{margin-bottom:12px}}
 .tabs .plusb{background:var(--ink);color:var(--bg)}
 @media(min-width:960px){#tFind,#tNew{display:none}}
+/* desktop: seta de voltar fora do card, à esquerda; título e organização sobem para o topo */
+#dBackX{display:none}
+@media(min-width:960px){
+  #dBackX{display:grid;position:fixed;z-index:11;top:5vh;left:calc(50vw - min(820px,100vw - 64px) / 2 - 58px);width:46px;height:46px;background:var(--sheet);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transform:translateX(10px);transition:opacity .3s,transform .4s cubic-bezier(.32,.72,0,1)}
+  body.lock #dBackX{opacity:1;pointer-events:auto;transform:none;transition-delay:.15s}
+  #detail #dBack{display:none}
+  #detail .dbar{height:0;padding:0;background:none;justify-content:flex-end;overflow:visible;z-index:3}
+  #detail .dbar .dr{position:relative;top:6px;height:44px}
+  #detail .dwrap{padding-top:26px}
+  #detail .dtags{min-height:44px;align-items:center;margin-top:0}
+  #detail .dhead{padding-right:212px;align-items:center;margin-top:0}
+}
 @media(max-width:959px){.wrap>.tabs{margin:0!important}}
 /* abas escondidas: concluídas ficam nos Ajustes */
 .tabs [data-tab]{display:none}.tabs{min-height:0;margin:0 0 8px}.tabs .vb{margin-left:auto}
@@ -422,6 +434,7 @@ html.deckmode .wrap>.search{position:relative;z-index:9}
 </nav>
 
 <div id="bd"></div>
+<button class="rb" id="dBackX" aria-label="Voltar" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <section id="detail" hidden aria-label="Lista">
   <div class="dwrap">
     <div class="dbar">
@@ -770,7 +783,7 @@ $('#items').addEventListener('keydown',e=>{
   if(!l||j<0||j>=ids.length)return;ids.splice(j,0,ids.splice(i,1)[0]);reorder(l,ids);
   const nb=document.querySelector(`.irow[data-i="${CSS.escape(r.dataset.i)}"] .grip`);if(nb)nb.focus();
 });
-$('#dBack').addEventListener('click',closeDetail);
+$('#dBack').addEventListener('click',closeDetail);$('#dBackX').addEventListener('click',closeDetail);
 $('#dPin').addEventListener('click',()=>{const l=byId(openId);if(l)setPin(l.id,pinnedList()!==l)});
 $('#bd').addEventListener('click',closeDetail);
 $('#dMore').addEventListener('click',()=>listSheet(openId));
