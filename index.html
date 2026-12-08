@@ -398,6 +398,8 @@ html.deckmode .wrap>.search{position:relative;z-index:9}
 @media(max-width:959px){.wrap{position:relative;padding-bottom:calc(40px + var(--sb))}.wrap>.hello,.wrap>.who{display:none}.tabs{position:absolute;right:18px;top:calc(21px + var(--st));margin:0;gap:8px}.tabs .vb{margin:0}.nav{display:none}.search.on{margin-bottom:12px}}
 .tabs .plusb{background:var(--ink);color:var(--bg)}
 @media(min-width:960px){#tFind,#tNew{display:none}}
+/* celular: sem a etiqueta de itens, o anel fica ao lado do título */
+@media(max-width:959px){#detail .dhead{height:0;margin:0;overflow:visible;justify-content:flex-end;position:relative;z-index:1}#detail .dhead #dRing{margin-top:8px}#detail #dTitle{padding-right:72px;margin-top:8px}}
 /* desktop: seta de voltar fora do card, à esquerda; título e organização sobem para o topo */
 #dBackX{display:none}
 @media(min-width:960px){
@@ -572,7 +574,7 @@ function card(l){
   const more=src.length>3?`<span class="more">${src.length-3}+</span>`:'';
   return `<article class="card" data-id="${esc(l.id)}" style="--c:${okC(l.color)}" tabindex="0" aria-label="Abrir ${esc(l.name)}">
   <div class="ctop"><span class="tag">${s.n} ${s.n===1?'item':'itens'}</span><span class="ago">${ago(l.updated)}</span></div>
-  <div class="cttl"><span class="mono">${esc((l.name||'?').trim().charAt(0).toUpperCase())}</span><div><h2>${esc(l.name)}</h2><small>${s.n?`${s.done} de ${s.n} marcados`:'Lista vazia'}</small></div>${s.n?ring(s.done,s.n):''}</div>
+  <div class="cttl"><span class="mono">${esc((l.name||'?').trim().charAt(0).toUpperCase())}</span><div><h2>${esc(l.name)}</h2><small>${s.n?'':'Lista vazia'}</small></div>${s.n?ring(s.done,s.n):''}</div>
   <div class="cmid"><p>${prev?esc(prev):'Toque para adicionar o primeiro item'}</p>${it.length?`<div class="bub">${more}${b}</div>`:''}</div>
   ${view.p&&it.length?peek(it):''}${s.priced?`<div class="cmeta"><span>Total</span><b>${brl.format(s.total)}</b></div>`:''}</article>`;
 }
@@ -595,7 +597,7 @@ function pinPanel(l,deck){
   const prow=i=>`<button type="button" class="item pitem${i.done?' done':''}" data-pi="${esc(i.id)}"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="ib"><span class="iname"><b>${esc(i.name)}</b>${(i.qty||1)!==1?`<span class="qty">×${fmtQ(i.qty)}</span>`:''}</span>${i.note?`<span class="imeta"><span class="inote">${esc(i.note)}</span></span>`:''}</span>${i.price!=null?`<span class="ipr">${brl.format(i.price*(i.qty||1))}</span>`:''}</button>`;
   return `<section class="pin${isPin?' ispin':''}" data-id="${esc(l.id)}" style="--c:${okC(l.color)}" aria-label="${isPin?'Lista fixada: ':'Lista: '}${esc(l.name)}">
   <div class="ctop">${isPin?'<span class="tag">Fixada</span>':`<span class="tag">${esc(l.tag||'Lista')}</span>`}<button type="button" class="pbtn${isPin?'':' off'}" ${isPin?'data-unpin aria-label="Desafixar lista"':'data-dopin aria-label="Fixar lista"'}>${PIN}</button></div>
-  <div class="ptitle"><span class="ptx"><h2>${esc(l.name)}</h2><span>${s.n?`${s.done} de ${s.n} marcados`:'Lista vazia'}${s.priced?` · ${brl.format(s.total)}`:''}</span></span>${s.n?ring(s.done,s.n):''}</div>
+  <div class="ptitle"><span class="ptx"><h2>${esc(l.name)}</h2><span>${s.n?(s.priced?brl.format(s.total):''):'Lista vazia'}</span></span>${s.n?ring(s.done,s.n):''}</div>
   <div class="pitems">${it.length?pend.map(prow).join('')+(done.length?`<button type="button" class="psec" data-popen>${pend.length?'':'Tudo marcado! '}${done.length} ${done.length===1?'marcado':'marcados'} · ver na lista</button>`:''):'<p class="pempty">Nenhum item ainda.</p>'}</div>
   <div class="cacts pacts">${SR?`<button type="button" class="soft pmic${rec&&recList===l.id?' rec':''}" data-pmic aria-label="Adicionar itens por voz">${MIC}</button>`:''}<button type="button" class="soft" data-padd>Adicionar item</button><button type="button" class="solid" data-popen>Abrir</button></div></section>`;
 }
@@ -763,9 +765,10 @@ function renderDetail(){
   const l=byId(openId);if(!l)return;const old=snapRows();const s=stats(l),it=l.items||[];
   det.style.setProperty('--c',okC(l.color));
   {const pb=$('#dPin'),on=pinnedList()===l;pb.classList.toggle('on',on);pb.setAttribute('aria-label',on?'Desafixar lista':'Fixar no topo')}
-  $('#dTags').innerHTML=`<span class="tag">${s.n} ${s.n===1?'item':'itens'}</span>`;
+  /* o anel já mostra quantos itens e quantos marcados: sem "N itens" e sem "x de y marcados" escritos */
+  $('#dTags').innerHTML='';
   $('#dTitle').textContent=l.name;
-  $('#dSub').textContent=s.n?`${s.done} de ${s.n} marcados`:'Nenhum item ainda';
+  $('#dSub').textContent=s.n?'':'Nenhum item ainda';
   $('#dTot').textContent=s.priced?(s.cart?`${brl.format(s.cart)} de ${brl.format(s.total)}`:`Total ${brl.format(s.total)}`):'';
   $('#dRing').innerHTML=s.n?ring(s.done,s.n):'';
   const pend=it.filter(i=>!i.done),done=it.filter(i=>i.done);
