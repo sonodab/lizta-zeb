@@ -248,27 +248,27 @@ html.deckmode{scroll-snap-type:y mandatory}
 /* itens em cards, 3 por linha */
 [data-grid="1"] #items .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 [data-grid="1"] #items .irow .del,[data-grid="1"] #items .grip,[data-grid="1"] .hint{display:none}
-[data-grid="1"] #items .item{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;gap:2px;min-height:112px;height:100%;padding:10px 6px 6px 10px;border-radius:18px;touch-action:auto}
+[data-grid="1"] #items .item{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;gap:0;min-height:76px;height:100%;padding:10px 6px 6px 10px;border-radius:18px;touch-action:auto}
 [data-grid="1"] #items .item .ib{grid-column:1/-1;grid-row:1;align-self:start}[data-grid="1"] #items .item .ipr{grid-column:1;grid-row:2;align-self:center}[data-grid="1"] #items .item .chk{grid-column:2;grid-row:2}
-[data-grid="1"] #items .chk{width:36px;height:36px}
+[data-grid="1"] #items .chk{width:32px!important;height:28px!important;margin-top:0}
 [data-grid="1"] #items .ib{flex:1;padding:2px 0;min-width:0}
 [data-grid="1"] #items .iname{display:block}
 [data-grid="1"] #items .iname b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:14.5px;line-height:1.2;overflow-wrap:anywhere}
-[data-grid="1"] #items .iname .qty{display:inline-block;margin-top:4px;font-size:12px}
+[data-grid="1"] #items .iname .qty{display:inline-block;margin-top:4px;font-size:12px}[data-grid="1"] #items .iname .qty.q1{display:none}
 [data-grid="1"] #items .imeta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;margin-top:3px}
 [data-grid="1"] #items .ipr{padding:0;font-size:13.5px}
-[data-d=m][data-grid="1"] #items .item{min-height:92px}
+[data-d=m][data-grid="1"] #items .item{min-height:62px}
 /* cards também na tela inicial (lista fixada e baralho) */
 [data-grid="1"] .pin .pitems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:start}
 [data-grid="1"] .pin .pitems .psec,[data-grid="1"] .pin .pitems .pempty{grid-column:1/-1}
-[data-grid="1"] .pin .pitem{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;min-height:88px;padding:8px 4px 4px 9px;border-radius:14px;text-align:left}
+[data-grid="1"] .pin .pitem{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;min-height:0!important;gap:0;padding:7px 3px 3px 9px;border-radius:12px;text-align:left}
 [data-grid="1"] .pin .pitem .ib{grid-column:1/-1;grid-row:1;align-self:start;min-width:0;padding:0}
 [data-grid="1"] .pin .pitem .iname{display:block}
 [data-grid="1"] .pin .pitem .iname b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:13.5px;line-height:1.2;overflow-wrap:anywhere}
 [data-grid="1"] .pin .pitem .iname .qty{display:inline-block;margin-top:3px;font-size:11.5px}
 [data-grid="1"] .pin .pitem .imeta{display:none}
 [data-grid="1"] .pin .pitem .ipr{grid-column:1;grid-row:2;align-self:center;font-size:12.5px;padding:0}
-[data-grid="1"] .pin .pitem .chk{grid-column:2;grid-row:2;width:32px;height:32px}[data-d=k][data-grid="1"] #items .item{min-height:100px}
+[data-grid="1"] .pin .pitem .chk{grid-column:2;grid-row:2;width:28px!important;height:26px!important;margin-top:-1px}[data-d=k][data-grid="1"] #items .item{min-height:68px}
 /* iPhones pequenos (SE, mini, 320px): topo e botões cabem sem sobrepor */
 @media(max-width:389px){.tabs{gap:5px!important;right:12px!important}.tabs .vb{width:40px;height:40px;min-height:0;min-width:0;padding:0}.wrap{padding-left:12px;padding-right:12px}.pin{padding:14px 12px 12px}.pin .ptx h2{font-size:22px}.pin .cacts .btn,.pin .cacts button{font-size:14px;white-space:nowrap}}
 @media(max-width:359px){.wrap>.brand{font-size:0;gap:0}.tabs .vb{width:38px;height:38px;min-height:0}.tabs{gap:4px!important}.pin .cacts{gap:6px}}
@@ -739,7 +739,7 @@ function row(i){
   if(i.link)m.push(`<a class="lnk" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(host(i.link)||'Abrir link')} ↗</a>`);
   if(i.note)m.push(`<span class="inote">${esc(i.note)}</span>`);
   return `<div class="irow" data-i="${esc(i.id)}"><div class="del" aria-hidden="true">${BIN}</div><div class="item${i.done?' done':''}"><button class="chk" data-chk aria-label="${i.done?'Desmarcar':'Marcar'} ${esc(i.name)}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
-  <div class="ib" data-edit tabindex="0"><div class="iname"><b>${esc(i.name)}</b><span class="qty">×${fmtQ(i.qty)}</span>${i.link?`<a class="lk" href="${esc(i.link)}" target="_blank" rel="noopener" aria-label="Abrir link de ${esc(i.name)}">↗</a>`:''}</div>${m.length?`<div class="imeta">${m.join('')}</div>`:''}</div>
+  <div class="ib" data-edit tabindex="0"><div class="iname"><b>${esc(i.name)}</b><span class="qty${(i.qty||1)===1?' q1':''}">×${fmtQ(i.qty)}</span>${i.link?`<a class="lk" href="${esc(i.link)}" target="_blank" rel="noopener" aria-label="Abrir link de ${esc(i.name)}">↗</a>`:''}</div>${m.length?`<div class="imeta">${m.join('')}</div>`:''}</div>
   ${i.price!=null?`<span class="ipr">${brl.format(i.price*(i.qty||1))}</span>`:''}<button class="grip" aria-label="Reordenar ${esc(i.name)}: arraste ou use as setas para cima e para baixo">${GRIP}</button></div></div>`;
 }
 function delMarked(l){
