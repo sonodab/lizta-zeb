@@ -21,11 +21,11 @@
    PICTURE: a própria pilha de cartões pastel, e a tela cheia da cor ao abrir
    COLOUR and TYPE: fundo branco, tinta preta, cores pastel escolhidas por lista; Inter Tight
    LAYOUT: "Olá" grande, abas, pilha de cartões, barra escura flutuante; detalhe em tela cheia */
-:root{color-scheme:light dark;--bg:light-dark(#e7e7e4,#0c0d0f);--ink:light-dark(#0f1012,#f3f3f1);--mute:light-dark(#8a8d93,#8d9097);--line:light-dark(#e6e6e3,#2a2c31);--soft:light-dark(#d9d9d5,#1a1b1e);--sheet:light-dark(#ffffff,#16171a);--field:light-dark(#f2f2f0,#232529);--dark:light-dark(#111214,#1d1f23);--cink:light-dark(#111214,#f4f4f2);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+:root{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light dark;--bg:light-dark(#e7e7e4,#0c0d0f);--ink:light-dark(#0f1012,#f3f3f1);--mute:light-dark(#8a8d93,#8d9097);--line:light-dark(#e6e6e3,#2a2c31);--soft:light-dark(#d9d9d5,#1a1b1e);--sheet:light-dark(#ffffff,#16171a);--field:light-dark(#f2f2f0,#232529);--dark:light-dark(#111214,#1d1f23);--cink:light-dark(#111214,#f4f4f2);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-mode=l]{color-scheme:light}:root[data-mode=d]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0}html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 "Inter Tight",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 body.lock{overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .3s ease,background-color .3s ease}
@@ -233,15 +233,37 @@ body.cdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .dstage{position:sticky;top:var(--dtop,90px);height:calc(var(--H,600px) + 58px)}
 .deck .pin{position:absolute;left:0;right:0;top:0;height:var(--H,600px);margin:0;transform-origin:50% 0;will-change:transform,opacity;box-shadow:0 -1px 0 rgba(255,255,255,.25) inset,0 10px 30px rgba(0,0,0,.08)}
 .deck .pin::after{content:'';position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--dim,0);pointer-events:none;transition:opacity .2s}
+.deck .pin .cacts{transition:opacity .25s}.deck .pin:not(.front) .cacts{opacity:0}
 .deck .pin:not(.front){cursor:pointer}.deck .pin:not(.front) *{pointer-events:none}
 .deck .pin .pitems{max-height:none;flex:1;min-height:0;overscroll-behavior-y:auto}
 .dsnap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-margin-top:var(--dtop,90px);pointer-events:none}
 html.deckmode{scroll-snap-type:y mandatory}
-html.deckmode body::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(var(--dtopg,90px) - 6px);background:var(--bg);z-index:30;pointer-events:none}
+/* topo do celular: com 6 botões, o nome "Lizta" dá lugar só ao ícone */
+@media(max-width:440px){.wrap>.brand{font-size:0;gap:0}}
+.rb.on{background:var(--cink);color:var(--cb)}
+/* itens em cards, 3 por linha */
+[data-grid="1"] #items .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+[data-grid="1"] #items .irow .del,[data-grid="1"] #items .grip,[data-grid="1"] .hint{display:none}
+[data-grid="1"] #items .item{flex-direction:column;align-items:stretch;gap:2px;min-height:112px;height:100%;padding:6px 8px 10px;border-radius:18px;touch-action:auto}
+[data-grid="1"] #items .chk{width:34px;height:34px;margin-left:-4px}
+[data-grid="1"] #items .ib{flex:1;padding:2px 0;min-width:0}
+[data-grid="1"] #items .iname{display:block}
+[data-grid="1"] #items .iname b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:14.5px;line-height:1.2;overflow-wrap:anywhere}
+[data-grid="1"] #items .iname .qty{display:inline-block;margin-top:4px;font-size:12px}
+[data-grid="1"] #items .imeta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;margin-top:3px}
+[data-grid="1"] #items .ipr{padding:0;font-size:13.5px}
+[data-d=m][data-grid="1"] #items .item{min-height:92px}[data-d=k][data-grid="1"] #items .item{min-height:100px}
+/* iPhones pequenos (SE, mini, 320px): topo e botões cabem sem sobrepor */
+@media(max-width:389px){.tabs{gap:5px!important;right:12px!important}.tabs .vb{width:40px;height:40px;min-height:0;min-width:0;padding:0}.wrap{padding-left:12px;padding-right:12px}.pin{padding:14px 12px 12px}.pin .ptx h2{font-size:22px}.pin .cacts .btn,.pin .cacts button{font-size:14px;white-space:nowrap}}
+@media(max-width:359px){.wrap>.brand{font-size:0;gap:0}.tabs .vb{width:38px;height:38px;min-height:0}.tabs{gap:4px!important}.pin .cacts{gap:6px}}
+html.deckmode body::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(var(--dtopg,90px) - 6px);z-index:8;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 66%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+.dstage{z-index:1}
 html.deckmode .wrap{padding-top:calc(var(--bt) + var(--bh) + 18px)}
-html.deckmode .wrap>.brand{position:fixed;top:var(--bt,20px);left:var(--bl,18px);z-index:31}
-html.deckmode .wrap>.tabs{position:fixed;z-index:31}
-html.deckmode .wrap>.search{position:relative;z-index:31}
+html.deckmode .wrap>.brand{position:fixed;top:var(--bt,20px);left:var(--bl,18px);z-index:9}
+html.deckmode .wrap>.tabs{position:fixed;z-index:9}
+html.deckmode .wrap>.search{position:relative;z-index:9}
 .pin .pbtn.off{background:var(--cw);color:var(--cink)}
 .pin .pbtn{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--con);color:var(--cont)}.pin .pbtn svg{width:18px;height:18px}
 .ptitle{display:block;text-align:left;width:100%;margin:12px 0 10px;padding:0}.ptitle h2{margin:0 0 2px;font-size:clamp(24px,6vw,30px);letter-spacing:-.03em;font-weight:600;line-height:1.1;overflow-wrap:anywhere}.ptitle span{font-size:13.5px;opacity:.7}
@@ -369,7 +391,7 @@ html.deckmode .wrap>.search{position:relative;z-index:31}
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="ativas">Listas <i id="cA">0</i></button>
     <button role="tab" aria-selected="false" data-tab="ok">Concluídas <i id="cF">0</i></button>
-    <button class="vb" id="tDens" aria-label="Trocar compactação"><svg class="i" viewBox="0 0 24 24"><path id="dIco" d="M5 6h14M5 12h14M5 18h14"/></svg></button><button class="vb" id="tPeek" aria-label="Mostrar itens das listas" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></button><button class="vb" id="tFind" aria-label="Buscar listas e itens"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button class="vb plusb" id="tNew" aria-label="Nova lista"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="vb" id="vBtn" aria-label="Ajustes e sincronização"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
+    <button class="vb" id="tGrid" aria-label="Itens em cards, 3 por linha" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4" width="4.6" height="7" rx="1.4"/><rect x="9.7" y="4" width="4.6" height="7" rx="1.4"/><rect x="15.9" y="4" width="4.6" height="7" rx="1.4"/><rect x="3.5" y="13" width="4.6" height="7" rx="1.4"/><rect x="9.7" y="13" width="4.6" height="7" rx="1.4"/><rect x="15.9" y="13" width="4.6" height="7" rx="1.4"/></svg></button><button class="vb" id="tDens" aria-label="Trocar compactação"><svg class="i" viewBox="0 0 24 24"><path id="dIco" d="M5 6h14M5 12h14M5 18h14"/></svg></button><button class="vb" id="tPeek" aria-label="Mostrar itens das listas" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></button><button class="vb" id="tFind" aria-label="Buscar listas e itens"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button class="vb plusb" id="tNew" aria-label="Nova lista"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="vb" id="vBtn" aria-label="Ajustes e sincronização"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
     <button class="newb" id="nNew2"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nova lista</button>
   </div>
   <div class="search" id="search"><input id="q" type="search" placeholder="Buscar listas e itens" autocomplete="off"></div>
@@ -388,7 +410,7 @@ html.deckmode .wrap>.search{position:relative;z-index:31}
   <div class="dwrap">
     <div class="dbar">
       <button class="rb" id="dBack" aria-label="Voltar"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="dr"><button class="rb" id="dPin" aria-label="Fixar no topo"><svg class="i" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 15v6"/></svg></button><button class="rb" id="dView" aria-label="Visualização"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
+      <div class="dr"><button class="rb" id="dPin" aria-label="Fixar no topo"><svg class="i" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 15v6"/></svg></button><button class="rb" id="dGrid" aria-label="Itens em cards, 3 por linha" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4" width="4.6" height="7" rx="1.4"/><rect x="9.7" y="4" width="4.6" height="7" rx="1.4"/><rect x="15.9" y="4" width="4.6" height="7" rx="1.4"/><rect x="3.5" y="13" width="4.6" height="7" rx="1.4"/><rect x="9.7" y="13" width="4.6" height="7" rx="1.4"/><rect x="15.9" y="13" width="4.6" height="7" rx="1.4"/></svg></button><button class="rb" id="dView" aria-label="Visualização"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
       <button class="rb" id="dMore" aria-label="Editar lista"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button></div>
     </div>
     <div class="dhead"><div class="dtags" id="dTags"></div><div id="dRing"></div></div>
@@ -422,8 +444,8 @@ let lists=[],tab='ativas',query='',openId=null,loaded=false;
 let g=null,noClick=0,hint=true,firstPaint=true;
 const EZ='cubic-bezier(.32,.72,0,1)',view={d:'c',t:'f',m:'a'};
 const hex2=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
-try{const v=JSON.parse(localStorage.getItem('app-listas-view')||'{}');if(['c','k','m'].includes(v.d))view.d=v.d;if(['f','s','e'].includes(v.t))view.t=v.t;if(['a','l','d'].includes(v.m))view.m=v.m;view.p=!!v.p;hint=!localStorage.getItem('app-listas-hint')}catch(e){}
-function applyView(save){const r=document.documentElement;r.dataset.d=view.d;r.dataset.t=view.t;r.dataset.peek=view.p?'1':'0';if(view.m==='a')delete r.dataset.mode;else r.dataset.mode=view.m;setTheme();if(save)try{localStorage.setItem('app-listas-view',JSON.stringify(view))}catch(e){}}
+try{const v=JSON.parse(localStorage.getItem('app-listas-view')||'{}');if(['c','k','m'].includes(v.d))view.d=v.d;if(['f','s','e'].includes(v.t))view.t=v.t;if(['a','l','d'].includes(v.m))view.m=v.m;view.p=!!v.p;view.g=!!v.g;hint=!localStorage.getItem('app-listas-hint')}catch(e){}
+function applyView(save){const r=document.documentElement;r.dataset.d=view.d;r.dataset.t=view.t;r.dataset.peek=view.p?'1':'0';r.dataset.grid=view.g?'1':'0';if(view.m==='a')delete r.dataset.mode;else r.dataset.mode=view.m;setTheme();if(save)try{localStorage.setItem('app-listas-view',JSON.stringify(view))}catch(e){}}
 applyView();
 function seen(){if(!hint)return;hint=false;try{localStorage.setItem('app-listas-hint','1')}catch(e){}}
 const sh=$('#sheet'),scrim=$('#scrim'),det=$('#detail');
@@ -438,7 +460,14 @@ const byId=id=>lists.find(l=>l.id===id);
 function toast(t,undo){const el=$('#toast');el.textContent=t;el.classList.toggle('act',!!undo);if(undo){const b=document.createElement('button');b.type='button';b.textContent='Desfazer';b.onclick=()=>{el.classList.remove('on');undo()};el.append(b)}el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),undo?5500:2200)}
 function setNote(t){const n=$('#note');n.textContent=t;n.hidden=!t}
 function isDark(){const t=document.documentElement.dataset.theme;return view.m==='d'||(view.m==='a'&&(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches))}
-function setTheme(){const l=openId&&byId(openId),d=isDark();let v=d?'#0c0d0f':'#e7e7e4';if(l){const c=okC(l.color);v=d?'#'+hex2(c).map((x,i)=>Math.round(x*.84).toString(16).padStart(2,'0')).join(''):c}$('#tc').content=v}
+/* iPhones com iOS antigo (antes do 17.5) não entendem light-dark(): as cores dos cards sumiam.
+   Aqui o CSS é reescrito com a cor certa do tema atual. */
+var ldSrc,ldLast;
+function ldResolve(t,dark){let out='',i=0;for(;;){const j=t.indexOf('light-dark(',i);if(j<0)return out+t.slice(i);out+=t.slice(i,j);let k=j+11,d=1,c=-1;
+  for(;k<t.length&&d;k++){const ch=t[k];if(ch==='(')d++;else if(ch===')')d--;else if(ch===','&&d===1&&c<0)c=k}
+  const a=t.slice(j+11,c),b=t.slice(c+1,k-1);out+=ldResolve(dark?b:a,dark).trim();i=k}}
+function ldPoly(){if(window.CSS&&CSS.supports&&CSS.supports('color','light-dark(#000,#fff)'))return;const st=document.querySelector('style');if(!st)return;if(ldSrc==null)ldSrc=st.textContent;const d=isDark();if(d===ldLast)return;ldLast=d;st.textContent=ldResolve(ldSrc,d)}
+function setTheme(){ldPoly();const l=openId&&byId(openId),d=isDark();let v=d?'#0c0d0f':'#e7e7e4';if(l){const c=okC(l.color);v=d?'#'+hex2(c).map((x,i)=>Math.round(x*.84).toString(16).padStart(2,'0')).join(''):c}/* Safari novo do iPhone pinta o topo com a cor do fundo da página: com a lista aberta, o fundo vira a cor do card */const bg=l?v:'';document.documentElement.style.backgroundColor=bg;document.body.style.backgroundColor=bg;const m=$('#tc');if(m.content!==v){/* o iOS às vezes não atualiza a cor do topo só mudando o valor: troca a tag inteira */const n=m.cloneNode();n.content=v;m.replaceWith(n)}}
 function vt(fn){if(RM||!document.startViewTransition)return fn();let t;try{t=document.startViewTransition(fn)}catch(e){return fn()}for(const k of ['ready','finished','updateCallbackDone'])if(t&&t[k])t[k].catch(()=>{})}
 
 /* armazenamento: cópia local + sincronização pela API (/api/lists) */
@@ -616,8 +645,11 @@ $('#nNew2').addEventListener('click',()=>listSheet());
 /* botões do topo: compactação (3 níveis) e itens à vista nas listas */
 const DN={c:'Confortável',k:'Compacta',m:'Mínima'},DI={c:'M5 5h14M5 12h14M5 19h14',k:'M5 7h14M5 12h14M5 17h14',m:'M5 9h14M5 12h14M5 15h14'};
 function topBtns(){$('#dIco').setAttribute('d',DI[view.d]);$('#tDens').setAttribute('aria-label','Compactação: '+DN[view.d]+' (trocar)');$('#tDens').title='Compactação: '+DN[view.d];
+  for(const b of ['#tGrid','#dGrid']){$(b).setAttribute('aria-pressed',view.g?'true':'false');$(b).classList.toggle('on',!!view.g);$(b).title=view.g?'Itens em lista':'Itens em cards, 3 por linha'}
   $('#tPeek').setAttribute('aria-pressed',view.p?'true':'false');$('#tPeek').classList.toggle('on',!!view.p);$('#tPeek').title=view.p?'Esconder itens das listas':'Mostrar itens das listas'}
 $('#tDens').addEventListener('click',()=>vt(()=>{view.d={c:'k',k:'m',m:'c'}[view.d];applyView(true);topBtns();render();toast('Compactação: '+DN[view.d])}));
+function toggleGrid(){const old=openId?snapRows():null;view.g=!view.g;applyView(true);topBtns();if(openId){renderDetail();if(old)flip(old)}toast(view.g?'Itens em cards, 3 por linha':'Itens em lista')}
+$('#tGrid').addEventListener('click',toggleGrid);$('#dGrid').addEventListener('click',toggleGrid);
 $('#tPeek').addEventListener('click',()=>vt(()=>{view.p=!view.p;applyView(true);topBtns();render();toast(view.p?'Mostrando os itens das listas':'Itens das listas escondidos')}));
 topBtns();
 
@@ -924,7 +956,7 @@ function reorder(l,ids){
 }
 /* gestos: deslizar para excluir, arrastar pelos pontinhos para reordenar */
 $('#items').addEventListener('pointerdown',e=>{
-  if(g||e.button>0)return;const r=e.target.closest('.irow');if(!r)return;
+  if(g||e.button>0||view.g)return;const r=e.target.closest('.irow');if(!r)return;
   if(e.target.closest('.grip')){
     e.preventDefault();const rows=[...r.parentElement.children],rc=rows.map(x=>x.getBoundingClientRect());
     g={k:'drag',id:e.pointerId,row:r,rows,rc,i:rows.indexOf(r),to:0,gap:rows.length>1?rc[1].top-rc[0].bottom:0,y:e.clientY,cy:e.clientY,sc:det.scrollTop,raf:0};
